@@ -23,11 +23,13 @@ allowed-tools:
 - 默认连续完成内容流程，不在每一步停下来。用户说“交互模式”时，才在选题和框架处确认。
 - 每篇文章必须用独立任务目录，不能覆盖另一篇文章。
 - “写一篇”默认只交付审过的本地稿；生成图片和发布都不是默认动作。
-- 配图、排版和发布是正文完成后的独立动作；不得为了排版或发布自动触发生图。
+- 配图、排版、发布均独立；不得自动生图。
 - “完整制作”是正文、配图和本地预览的组合快捷方式；只有明确说“推到草稿箱/发布”才允许调用发布命令。
-- 搜索失败时可以继续写分析和经验判断，但不得把模型记忆包装成已核实的事实。
+- 搜索失败可写分析，但不得把模型记忆当核实事实。
 
 `{home}` 是 `wewrite home` 返回的状态目录。`{skill_dir}` 是本 skill 目录。确定性操作走 `wewrite` 命令。
+
+任务状态见 [references/pipeline-state.md](references/pipeline-state.md)；CLI、凭证和发布边界见 [references/trust-boundary.md](references/trust-boundary.md)。诊断不得输出密钥。
 
 ## 路由
 
@@ -42,7 +44,7 @@ allowed-tools:
 | 数据复盘 | `wewrite-stats` |
 | 多平台改写 | `wewrite-rewrite` |
 
-环境有 Skill 工具时激活同名 skill；否则完整读取兄弟目录的 `SKILL.md` 后执行。
+可激活同名 Skill 时直接路由；否则读取兄弟 `SKILL.md`。
 
 ## 内容流程
 

@@ -1,0 +1,22 @@
+interface:
+  display_name: "WeWrite"
+  short_description: "Route a sourced WeChat article through writing, review, visuals, preview, and explicit publishing."
+  default_prompt: "Use WeWrite to create and review a WeChat article; keep image generation and publishing as separately authorized actions."
+compatibility:
+  canonical_format: "agent-skills"
+  adapter_targets:
+    - "openai"
+    - "generic"
+  activation:
+    mode: "auto"
+    paths: []
+  execution:
+    context: "fork"
+    shell: "bash"
+  trust:
+    source_tier: "managed"
+    remote_inline_execution: "forbid"
+    remote_metadata_policy: "allow-metadata-only"
+  degradation:
+    openai: "local-draft-and-preview-only"
+    generic: "local-draft-and-preview-only"
